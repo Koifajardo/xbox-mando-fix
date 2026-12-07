@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 import os
-import pexpect
 import subprocess
 import sys
 import time
+
+try:
+    import pexpect
+except ImportError:
+    sys.exit("Falta el modulo pexpect: sudo apt install python3-pexpect")
 
 MAC = "AA:BB:CC:DD:EE:FF"  # sustituye por la MAC de tu mando
 PROMPT = r"\[bluetooth\](?:\x1b\[[0-9;]*m)*# "

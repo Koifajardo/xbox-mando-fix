@@ -9,6 +9,20 @@
 
 ---
 
+## Inicio rápido
+
+```bash
+git clone https://github.com/Koifajardo/xbox-mando-fix.git
+cd xbox-mando-fix
+sudo bash arreglar_mando_xbox.sh
+# edita la MAC del mando en emparejar_xbox_agente.py
+sudo python3 emparejar_xbox_agente.py
+```
+
+Requisitos: Ubuntu/Debian con BlueZ, `dkms`, `git` y `python3-pexpect` (el script de arreglo los instala si faltan).
+
+---
+
 ## 1. Síntomas
 
 - El mando aparecía como conectado, pero no funcionaba como mando Xbox.
@@ -56,7 +70,8 @@ device_confirm_passkey: Operation not permitted
 ```bash
 sudo apt update
 sudo apt install dkms
-cd ~/Descargas/xpadneo
+git clone https://github.com/atar-axis/xpadneo.git xpadneo
+cd xpadneo
 sudo ./install.sh
 ```
 
@@ -147,7 +162,9 @@ echo on | sudo tee /sys/bus/usb/devices/3-4/power/control
 El paso clave: el mando pide confirmar un passkey y hay que tener un agente Bluetooth registrado. El script usa `bluetoothctl` interactivo mediante `pexpect` y responde `yes` automáticamente.
 
 ```bash
-sudo python3 ~/Descargas/emparejar_xbox_agente.py
+sudo python3 emparejar_xbox_agente.py
+# o, desde el lanzador con pausa final:
+sudo bash emparejar_xbox_agente_launcher.sh
 ```
 
 Antes de ejecutarlo:
@@ -213,11 +230,12 @@ Seleccionar el dispositivo `Xbox Wireless Controller` y comprobar que los botone
 
 | Archivo | Uso |
 |---|---|
-| `~/Descargas/arreglar_mando_xbox.sh` | Instala/configura xpadneo, BlueZ y autosuspend |
-| `~/Descargas/cargar_xpadneo.sh` | Carga `xpadneo` y lo deja persistente |
-| `~/Descargas/emparejar_xbox_agente.py` | Empareja con agente y confirma el passkey |
-| `~/Descargas/emparejar_xbox_agente_launcher.sh` | Lanzador con pausa final |
-| `~/.local/share/applications/emparejar-xbox.desktop` | Entrada “Emparejar mando Xbox” en el menú |
+| `arreglar_mando_xbox.sh` | Instala/configura xpadneo, BlueZ y autosuspend |
+| `cargar_xpadneo.sh` | Carga `xpadneo` y lo deja persistente |
+| `emparejar_xbox_agente.py` | Empareja con agente y confirma el passkey |
+| `emparejar_xbox_agente_launcher.sh` | Lanzador con pausa final |
+
+Para tenerlo en el menú de aplicaciones puedes crear `~/.local/share/applications/emparejar-xbox.desktop` apuntando con una ruta absoluta a `emparejar_xbox_agente_launcher.sh` y con `Terminal=true`.
 
 Uso normal: encender el mando y conectarlo desde el menú Bluetooth de Ubuntu. El script solo hace falta para el emparejamiento inicial o si se borra el dispositivo.
 

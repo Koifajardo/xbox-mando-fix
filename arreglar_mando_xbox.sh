@@ -7,16 +7,18 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET_USER="${SUDO_USER:-$USER}"
-TARGET_HOME="$(getent passwd "$TARGET_USER" | cut -d: -f6)"
-XPADNEO="$TARGET_HOME/Descargas/xpadneo"
+XPADNEO="${XPADNEO:-$SCRIPT_DIR/xpadneo}"
 MAIN_CONF="/etc/bluetooth/main.conf"
 
-echo "==> 1. Instalando dkms si hace falta"
-if ! command -v dkms >/dev/null 2>&1; then
-    apt-get update
-    apt-get install -y dkms
-fi
+echo "==> 1. Instalando dependencias si hace falta"
+for pkg in dkms python3-pexpect; do
+    if ! dpkg -s "$pkg" >/dev/null 2>&1; then
+        apt-get update
+        apt-get install -y "$pkg"
+    fi
+done
 
 echo "==> 2. Preparando xpadneo"
 if [ ! -d "$XPADNEO" ]; then
